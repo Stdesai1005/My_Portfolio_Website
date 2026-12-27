@@ -392,23 +392,7 @@ footer {
 /*Responsive Design*/
 
 @media screen  and (max-width: 768px) {
-    /*Navigation*/
-
-    header {
-        padding: 20px 5%;
-    }
-
-    nav {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-
+    
     /*Hero Section*/
 
     .hero {
@@ -487,8 +471,65 @@ footer {
     cursor: pointer;
     color: #1e293b;
 }
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: #1e3a8a;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+    z-index: 1000;
+    transition: 0.3s ease;
+}
 
-@media (max-width: 768px) {
+#back-to-top:hover {
+    background-color: #2563eb;
+    transform: translateY(-4px);
+}
+
+/* Scroll Reveal Animation */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile Navigation */
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #1e293b;
+}
+
+@media screen and (max-width: 768px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
     .menu-toggle {
         display: block;
     }
@@ -497,15 +538,19 @@ footer {
         display: none;
         flex-direction: column;
         position: absolute;
-        top: 70px;
-        right: 8%;
-        background: white;
+        top: 65px;
+        right: 5%;
+        width: 180px;
+        gap: 18px;
         padding: 20px;
+        background-color: white;
         box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         border-radius: 8px;
+        z-index: 1001;
     }
 
     nav ul.active {
         display: flex;
     }
+
 }
